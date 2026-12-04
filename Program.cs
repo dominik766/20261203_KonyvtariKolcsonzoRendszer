@@ -72,3 +72,15 @@ if(int.TryParse(Console.ReadLine(), out int oldalperora) && oldalperora > 0)
         Console.WriteLine("nincs ilyen műfajú könyv :(");
     }
 }
+// SZURES - FAJLBAIRAS
+List<string> kiir = new List<string>;
+foreach (Konyv k in konyvek)
+{
+    if (k.KolcsonzesekSzama > 40)
+    {
+        kiir.Add(k.ToString());
+    }
+}
+int kiirdb = kiir.Count();
+if (kiirdb > 0) File.WriteAllLines("nepszeru_konyvek.txt", kiir);
+Console.WriteLine($"\nsikeresen elmentve {kiirdb} db népszerű könyv a 'nepszeru_konyvek.txt' fájlba.");
